@@ -1,0 +1,236 @@
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid #ffffff33;
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+
+.logo{
+    width: 45px;
+  
+}
+img{
+    width: 100%;
+}
+.nav{
+    width: 60px;
+}
+.fa-solid {
+    font-size: 20px;
+    
+}
+
+
+
+.search{
+    margin-top: 50px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    
+    
+
+    input{
+        background-color: black;
+        border: 2px solid white;
+        height: 40px;
+        color: #fff;
+        
+    
+    }
+    input:focus{
+        background-color: black !important;
+    }
+}
+.rate{
+    border: 1px solid white;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+ 
+   padding-top: 10px;
+  
+}
+
+
+.poster {
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+   
+    color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    transform: translateY(-100%); 
+    z-index: 100;
+
+
+
+    backdrop-filter: blur(10px); 
+}
+
+
+.poster:hover .layer {
+    animation: slideDown 0.4s forwards;
+}
+
+
+
+
+.poster:not(:hover) .layer {
+    animation: slideLeft 0.4s forwards;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to   { transform: translateY(0); }
+}
+
+
+@keyframes slideLeft {
+    from { transform: translateY(0); }
+    to   { transform: translateX(-100%); }
+}
+
+
+.poster:hover img {
+    animation: imgEnter 0.5s ease forwards;
+}
+
+
+.poster:not(:hover) img {
+    animation: imgLeave 0.5s ease forwards;
+}
+
+
+@keyframes imgEnter {
+    0% {
+        transform:  scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    100% {
+        transform:  scale(1.3) rotate(10deg);
+        opacity: 1;
+    }
+}
+
+
+
+
+.layer * {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+
+.poster:hover .layer * {
+    animation: textFade .5s ease forwards;
+}
+
+
+.poster:hover .layer h1 {
+    animation-delay: .2s;
+}
+
+.poster:hover .layer p:nth-of-type(1) {
+    animation-delay: .35s;
+}
+
+.poster:hover .layer p:nth-of-type(2) {
+    animation-delay: .5s;
+}
+
+.poster:hover .icon {
+    animation-delay: .65s;
+}
+
+.poster:hover .rate {
+    animation-delay: .8s;
+}
+
+
+@keyframes textFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.contact{
+    h2{
+            font-size: calc(1.325rem + .9vw);
+            color: #fff;
+            margin-block: 30px;
+    }
+    input{
+        background-color: black;
+        border: none;
+        outline: none;
+        border-bottom: 1px solid #fff;
+        width: 600px;
+        color: #fff;
+
+       
+    }
+}
+
+.contact input::placeholder {
+    text-align: center;
+}
+.icon i{
+    color: gold;
+}
+
+
+
+.submit-btn.invalid {
+  background-color: #dc3545 !important; 
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
