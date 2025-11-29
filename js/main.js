@@ -233,7 +233,7 @@ trendingBtn.addEventListener("click", () => {
 
 const scrollBtn = document.getElementById("scrollTopBtn");
 
-// إظهار السهم عند النزول
+
 window.addEventListener("scroll", () => {
   if (window.scrollY > 300) {
     scrollBtn.style.display = "block";
@@ -242,7 +242,7 @@ window.addEventListener("scroll", () => {
   }
 });
 
-// الصعود لأعلى الصفحة
+
 scrollBtn.addEventListener("click", () => {
   window.scrollTo({
     top: 0,

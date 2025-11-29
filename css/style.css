@@ -305,8 +305,8 @@ ul{
 
 #scrollTopBtn {
   position: fixed;
-  bottom: 20px;      /* المسافة من تحت */
-  right: 20px;       /* المسافة من اليمين */
+  bottom: 20px;     
+  right: 20px;      
   background-color: #333;
   color: white;
   border: none;
@@ -314,7 +314,7 @@ ul{
   border-radius: 50%;
   font-size: 24px;
   cursor: pointer;
-  display: none;       /* يختفي لحد ما تنزل */
+  display: none;     
   transition: opacity 0.3s ease;
   width: 50px;
   height: 50px;
