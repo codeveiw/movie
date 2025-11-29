@@ -10,35 +10,57 @@
     />
     <link rel="stylesheet" href="./css/all.min.css" />
     <link rel="stylesheet" href="./css/style.css" />
-    <link rel="stylesheet" href="./css/query.css">
+    <link rel="stylesheet" href="./css/query.css" />
   </head>
   <body class="bg-black">
     <div id="loader">
       <div class="spinner"></div>
     </div>
 
-    <div class="d-flex align-items-start">
-      <div
-        class="nav flex-column nav-pills me-3 bg-white vh-100 justify-content-between py-4 fixed-top"
-        id="v-pills-tab"
-        role="tablist"
-        aria-orientation="vertical"
-      >
-        <div class="logo ps-3">
-          <img src="./img/logo.png" alt="logo" class="" />
-        </div>
+    <div
+      id="sidebarOld"
+      class="sidebar-old d-flex justify-content-between align-items-center p-3 flex-column"
+    >
+      <div>
+        <img src="./img/logo.png" alt="Logo" />
+      </div>
 
-        <div class="menu ps-3"><i class="fa-solid fa-bars"></i></div>
+      <div class="menu" id="menuBtn">
+        <i class="fa-solid fa-bars" id="menuIcon"></i>
+      </div>
 
-        <div class="d-flex flex-column ps-3">
-          <i class="fa-solid fa-globe mb-2"></i>
-
-          <i class="fa-solid fa-share-nodes"></i>
-        </div>
+      <div class="links pe-3">
+        <i class="fa-solid fa-globe"></i>
+        <i class="fa-solid fa-share-nodes"></i>
       </div>
     </div>
-   
-    <main id="content" style="display:none;" >
+
+    <div id="sidebarNew" class="sidebar-new d-flex flex-column p-3 justify-content-between">
+      <ul class="list-unstyled px-3">
+
+        <li  id="nowPlayingBtn"><a>Now playing</a></li>
+        <li id="popularBtn"><a>Popular</a></li>
+        <li id="topRatedBtn"><a>Top Rated</a></li>
+        <li id="trendingBtn"><a>Trending</a></li>
+        <li id="upcomingBtn"><a>Upcoming</a></li>
+        <li id=""><a href="#contact">Contact Us</a></li>
+      </ul>
+
+      <div class="end">
+        <ul class="d-flex list-unstyled ">
+          <li><i class="fa-brands fa-facebook-f  ms-3 fs-6"></i></li>
+          <li><i class="fa-brands fa-twitter ms-3 fs-6"></i></li>
+          <li><i class="fa-solid fa-globe ms-3 fs-6" id="menuIcon"></i></li>
+        </ul>
+
+        <p class="pt-3">
+          Copyright © 2025 All Rights Reserved. <br /><p>Created by <a href="" class="text-danger text-decoration-none pt-2">Mohamed Gamal</a></p>
+  
+        </p>
+      </div>
+    </div>
+
+    <main id="content" style="display: none">
       <section
         class="d-flex justify-content-center align-content-center vh-100"
       >
@@ -52,23 +74,17 @@
             />
           </div>
 
-          <div class="row gx-5 ms-3">
- 
-          </div>
+          <div class="row gx-5 ms-3"></div>
 
-         
-
-          <div class="contact">
+          <div class="contact" id="contact">
             <h2 class="contact-us">Contact US</h2>
             <form action="" class="inputs">
-              <div class="row g-3 ">
+              <div class="row g-3">
                 <div class="col">
                   <input
                     type="text"
                     class="mx-auto name"
                     placeholder="Enter your name"
-                    
-                 
                   />
                   <div class="invalid-feedback">Invalid name</div>
                 </div>
@@ -77,18 +93,16 @@
                     type="email"
                     class="email"
                     placeholder="Enter your email"
-                   
                   />
                   <div class="invalid-feedback">Invalid Email</div>
                 </div>
               </div>
-              <div class="row g-3  my-3">
+              <div class="row g-3 my-3">
                 <div class="col">
                   <input
                     type="number"
                     class="mx-auto phone"
                     placeholder="Enter your phone"
-                   
                   />
                   <div class="invalid-feedback">Invalid phone</div>
                 </div>
@@ -97,7 +111,6 @@
                     type="number age"
                     class="age"
                     placeholder="Enter your age"
-                   
                   />
                   <div class="invalid-feedback">Invalid Age</div>
                 </div>
@@ -108,7 +121,6 @@
                     type="password"
                     class="mx-auto password"
                     placeholder="Enter your password"
-             
                   />
                   <div class="invalid-feedback">Invalid Password</div>
                 </div>
@@ -117,19 +129,22 @@
                     type="password"
                     class="repassword"
                     placeholder="ReEnter password"
-                
                   />
                   <div class="invalid-feedback">Invalid Password</div>
                 </div>
               </div>
-              <button type="button" class="btn btn-outline-light border-0 my-3 mb-5 submit-btn ">Submit</button>
+              <button
+                type="button"
+                class="btn btn-outline-light border-0 my-3 mb-5 submit-btn"
+              >
+                Submit
+              </button>
             </form>
           </div>
         </div>
       </section>
     </main>
-
-
+<button id="scrollTopBtn" class="d-flex justify-content-center align-items-center"><i class="fa-solid fa-arrow-up "></i></button>
 
     <script src="./js/main.js"></script>
     <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

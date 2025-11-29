@@ -12,7 +12,11 @@ const repassword =document.querySelector(".repassword")
 const submitBtn = document.querySelector(".submit-btn");
 
 
-
+let popularBtn = document.getElementById("popularBtn")
+let nowPlayingBtn = document.getElementById("nowPlayingBtn")
+let topRatedBtn = document.getElementById("topRatedBtn")
+let upcomingBtn = document.getElementById("upcomingBtn")
+let trendingBtn = document.getElementById("trendingBtn")
 
 const ageRegex = /^(1[0-1][0-9]|120|[1-9][0-9]?)$/;
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -23,26 +27,23 @@ const nameRegex = /^[A-Za-z ]{3,}$/;
 
 
 
-let someMove=[106646,1448560, 301507,225171,1218762,66732,7451,1242898,436969,1299655,1363123,1668,1054867]
 
-let newmove=[]
+const apiKey = "eba8b9a7199efdcb0ca1f96879b83c44";
 
-
+const url =`https://api.themoviedb.org/3/movie/now_playing?api_key=${apiKey}`;
 
 
 //functions
-async function getApi() {
-  const res = await fetch(
-    "https://api.themoviedb.org/3/trending/all/day?api_key=eba8b9a7199efdcb0ca1f96879b83c44"
-  );
-  const { results } = await res.json();
 
 
- newmove =results.filter((movie)=> !someMove.includes(movie.id))
- console.log(newmove)
-  display(newmove);
+
+async function getMovies(url) {
+  const res = await fetch(url);
+  const {results} = await res.json();
+  display(results);
 }
-getApi();
+getMovies(url);
+
 function display(result) {
   let contentHtml = ``;
 
@@ -188,3 +189,64 @@ submitBtn.addEventListener("click", (e) => {
     }, 400);
   }
 });
+
+
+const menuBtn = document.getElementById("menuBtn");
+const sidebarOld = document.getElementById("sidebarOld");
+const sidebarNew = document.getElementById("sidebarNew");
+const menuIcon = document.getElementById("menuIcon");
+
+menuBtn.addEventListener("click", () => {
+  sidebarNew.classList.toggle("active");
+
+  if (sidebarNew.classList.contains("active")) {
+    sidebarOld.classList.add("shifted");
+
+    menuIcon.classList.remove("fa-bars");
+    menuIcon.classList.add("fa-xmark");
+  } else {
+    sidebarOld.classList.remove("shifted");
+
+    menuIcon.classList.remove("fa-xmark");
+    menuIcon.classList.add("fa-bars");
+  }
+});
+
+popularBtn.addEventListener("click", () => {
+  getMovies(`https://api.themoviedb.org/3/movie/popular?api_key=${apiKey}`);
+});
+
+nowPlayingBtn.addEventListener("click", () => {
+  getMovies(`https://api.themoviedb.org/3/movie/now_playing?api_key=${apiKey}`);
+});
+
+topRatedBtn.addEventListener("click", () => {
+  getMovies(`https://api.themoviedb.org/3/movie/top_rated?api_key=${apiKey}`);
+});
+
+upcomingBtn.addEventListener("click", () => {
+  getMovies(`https://api.themoviedb.org/3/movie/upcoming?api_key=${apiKey}`);
+});
+trendingBtn.addEventListener("click", () => {
+  getMovies(`https://api.themoviedb.org/3/trending/all/day?api_key=${apiKey}`);
+});
+
+const scrollBtn = document.getElementById("scrollTopBtn");
+
+// إظهار السهم عند النزول
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 300) {
+    scrollBtn.style.display = "block";
+  } else {
+    scrollBtn.style.display = "none";
+  }
+});
+
+// الصعود لأعلى الصفحة
+scrollBtn.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+

@@ -39,7 +39,75 @@ img{
     font-size: 20px;
     
 }
+/* Sidebar القديمة — ضيقة وثابتة */
+.sidebar-old {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 70px;          /* جعلها ضيقة */
+  height: 100vh;
+  background: #fff;
+  transition: 0.3s ease;
+  z-index: 3000;
+  border-right: 1px solid #ddd;
+}
 
+
+.sidebar-new {
+  position: fixed;
+  top: 0;
+  left: -250px;         
+  width: 250px;        
+  height: 100vh;
+  background: #222;
+  color: white;
+  transition: 0.3s ease;
+  z-index: 4000;
+}
+
+
+.sidebar-new.active {
+  left: 0;
+}
+
+
+.sidebar-old.shifted {
+  left: 250px;    
+}
+
+
+.menu {
+  padding: 20px;
+  cursor: pointer;
+}
+ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.end p{
+    color: rgb(153, 153, 153) !important;
+}
+.links {
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-left: 20px;
+}
+.list-unstyled li{
+    padding-top: 25px; 
+    opacity: 1;
+}
+.list-unstyled li a{
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+.list-unstyled li:hover a{
+    color: red;
+}
 
 
 .search{
@@ -232,5 +300,32 @@ img{
   50% { transform: translateX(5px); }
   75% { transform: translateX(-5px); }
   100% { transform: translateX(0); }
+}
+
+
+#scrollTopBtn {
+  position: fixed;
+  bottom: 20px;      /* المسافة من تحت */
+  right: 20px;       /* المسافة من اليمين */
+  background-color: #333;
+  color: white;
+  border: none;
+  padding: 12px 15px;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  display: none;       /* يختفي لحد ما تنزل */
+  transition: opacity 0.3s ease;
+  width: 50px;
+  height: 50px;
+ 
+
+}
+#scrollTopBtn i{
+   
+    font-size: 24px;
+}
+#scrollTopBtn:hover {
+  background-color: #555;
 }
 
