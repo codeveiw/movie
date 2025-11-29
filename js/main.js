@@ -27,7 +27,7 @@ const nameRegex = /^[A-Za-z ]{3,}$/;
 
 
 
-
+let allMovies =[];
 const apiKey = "eba8b9a7199efdcb0ca1f96879b83c44";
 
 const url =`https://api.themoviedb.org/3/movie/now_playing?api_key=${apiKey}`;
@@ -40,7 +40,9 @@ const url =`https://api.themoviedb.org/3/movie/now_playing?api_key=${apiKey}`;
 async function getMovies(url) {
   const res = await fetch(url);
   const {results} = await res.json();
+  allMovies =results;
   display(results);
+  
 }
 getMovies(url);
 
@@ -158,10 +160,12 @@ setTimeout(() => {
 
 
 
-search.addEventListener("input",function(){
+search.addEventListener("input",function()  {
+
+
     let text =this.value.toLowerCase();
 
-    let filtering = newmove.filter((movie)=> (movie.title || movie.name).toLowerCase().includes(text))
+    let filtering =allMovies.filter((movie)=> (movie.title || movie.name).toLowerCase().includes(text))
 
     display(filtering)
 })
